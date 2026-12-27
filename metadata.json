@@ -1,0 +1,6 @@
+{
+  "name": "Thrifty - AI-Verified Pre-Loved Marketplace",
+  "description": "Buy and sell quality used goods with confidence. Features AI-powered authenticity verification, counterfeit detection, condition grading, and secure escrow transactions.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

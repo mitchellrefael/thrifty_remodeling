@@ -1,0 +1,10 @@
+{
+  "networks": [
+    {
+      "name": "thrifty"
+    }
+  ],
+  "actions": {
+    "version": 1
+  }
+}

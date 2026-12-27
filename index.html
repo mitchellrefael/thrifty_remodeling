@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <script>
+      // Ignore WebSocket / HMR errors in AI Studio preview iframe
+      window.addEventListener('unhandledrejection', function(event) {
+        if (event && event.reason) {
+          var msg = String(event.reason.message || event.reason);
+          var stack = String(event.reason.stack || '');
+          if (msg.includes('WebSocket') || stack.includes('@vite/client') || msg.includes('vite:ws')) {
+            event.preventDefault();
+            event.stopImmediatePropagation();
+          }
+        }
+      });
+      window.addEventListener('error', function(event) {
+        if (event && event.message && String(event.message).includes('WebSocket')) {
+          event.preventDefault();
+          event.stopImmediatePropagation();
+        }
+      });
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Thrifty - AI-Verified Pre-Loved Marketplace</title>
+    <meta name="description" content="Buy and sell quality used goods with confidence. Features AI-powered authenticity verification, counterfeit detection, condition grading, and secure escrow transactions." />
+    <meta property="og:title" content="Thrifty - AI-Verified Pre-Loved Marketplace" />
+    <meta property="og:description" content="Buy and sell quality used goods with confidence. Features AI-powered authenticity verification, counterfeit detection, condition grading, and secure escrow transactions." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <!-- Open Agentic Web assistant (official runtime; page works without it) -->
+    <link rel="stylesheet" href="/assistant.css">
+    <script type="module" src="/site.js"></script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+

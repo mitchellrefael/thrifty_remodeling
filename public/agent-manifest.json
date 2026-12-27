@@ -1,0 +1,89 @@
+{
+  "brand": "Thrifty Assistant",
+  "networks": [
+    {
+      "name": "thrifty",
+      "front_man": "thrifty_concierge",
+      "hocon": "./thrifty.network.json",
+      "description": "Search AI-verified pre-owned listings, check authenticity certificates and escrow status, and evaluate offers before you buy or sell.",
+      "tags": [
+        "agentified-website",
+        "marketplace",
+        "escrow",
+        "authenticity"
+      ],
+      "sample_queries": [
+        "What watches are listed under $3500?",
+        "Check the authenticity certificate for the Kestrel Horology Meridian 36 listing",
+        "Explain how escrow protects my purchase",
+        "Evaluate whether a $2800 offer is fair for the 1988 Kestrel Horology Meridian 36",
+        "Book me a flight to Paris",
+        "Lock $500 of my escrow balance for the current order"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only."
+  },
+  "agent_mcp": {
+    "protocol": "thrifty-agent-mcp/v1",
+    "network": "thrifty",
+    "front_man": "thrifty_concierge",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#2563eb"
+  },
+  "linking": {
+    "protocol": "thrifty-link/v1",
+    "exports": [
+      {
+        "network": "thrifty",
+        "front_man": "thrifty_concierge",
+        "aliases": [
+          "thrifty",
+          "thrifty_concierge"
+        ],
+        "url": "thrifty"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "search_marketplace",
+      "publish_verified_listing",
+      "verify_serial_archive",
+      "inspect_authenticity_certificate",
+      "score_authenticity_signals",
+      "check_escrow_status",
+      "explain_escrow_policy",
+      "lock_escrow_balance",
+      "release_escrow_funds",
+      "evaluate_market_offer"
+    ]
+  }
+}

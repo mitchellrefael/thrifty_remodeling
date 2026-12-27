@@ -1,0 +1,18 @@
+{
+  "protocol": "thrifty-link/v1",
+  "exports": [
+    {
+      "network": "thrifty",
+      "front_man": "thrifty_concierge",
+      "aliases": [
+        "thrifty",
+        "thrifty_concierge"
+      ],
+      "url": "thrifty"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}
