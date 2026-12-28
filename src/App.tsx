@@ -3,17 +3,14 @@ import {
   Sparkles, 
   ShieldCheck, 
   Lock, 
-  Filter, 
-  TrendingUp, 
   Search, 
-  Tag, 
   SlidersHorizontal,
   Award,
   RefreshCw,
-  ShoppingBag,
   ArrowRight
 } from 'lucide-react';
 import { ProductItem, OrderItem, AuthenticityReport, UserAccount, ViewMode } from './types';
+import { fallbackItems } from './data/fallbackItems';
 import { Navbar } from './components/Navbar';
 import { ItemCard } from './components/ItemCard';
 import { ItemDetailModal } from './components/ItemDetailModal';
@@ -89,6 +86,7 @@ export default function App() {
   const [items, setItems] = useState<ProductItem[]>([]);
   const [orders, setOrders] = useState<OrderItem[]>([]);
   const [isLoading, setIsLoading] = useState(true);
+  const [isUsingFallback, setIsUsingFallback] = useState(false);
   const [currentUser, setCurrentUser] = useState<UserAccount | null>(null);
   const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
   const [authModalNotice, setAuthModalNotice] = useState<string | undefined>();
@@ -141,15 +139,33 @@ export default function App() {
   }, [accountNotice]);
 
   const fetchItems = async () => {
+    const controller = new AbortController();
+    const timeoutId = window.setTimeout(() => controller.abort(), 8000);
+    setIsLoading(true);
     try {
-      const res = await fetch('/api/items');
-      const data = await res.json();
-      if (data.items) {
-        setItems(data.items);
+      const res = await fetch('/api/items', { signal: controller.signal });
+      if (!res.ok) {
+        throw new Error(`/api/items returned HTTP ${res.status}`);
       }
-    } catch (err) {
-      console.error('Failed to load items:', err);
+
+      const contentType = res.headers.get('content-type') || '';
+      if (!contentType.toLowerCase().includes('application/json')) {
+        throw new Error('/api/items returned a non-JSON response');
+      }
+
+      const data: unknown = await res.json();
+      if (!data || typeof data !== 'object' || !('items' in data) || !Array.isArray(data.items)) {
+        throw new Error('/api/items returned an invalid items payload');
+      }
+
+      setItems(data.items as ProductItem[]);
+      setIsUsingFallback(false);
+    } catch (error) {
+      console.error('Failed to load marketplace items; showing the offline demo preview:', error);
+      setItems(fallbackItems);
+      setIsUsingFallback(true);
     } finally {
+      window.clearTimeout(timeoutId);
       setIsLoading(false);
     }
   };
@@ -400,7 +416,7 @@ export default function App() {
   });
 
   return (
-    <div className="min-h-dvh flex flex-col bg-[#faf9f6] dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 antialiased selection:bg-emerald-200 dark:selection:bg-emerald-900 transition-colors duration-200">
+    <div className="min-h-dvh overflow-x-clip flex flex-col bg-[#faf9f6] dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 antialiased selection:bg-emerald-200 dark:selection:bg-emerald-900 transition-colors duration-200">
       {/* Navigation */}
       <Navbar
         currentView={currentView}
@@ -428,9 +444,9 @@ export default function App() {
       )}
 
       {/* Main Content Area */}
-      <main className="flex-1">
+      <main className="min-w-0 flex-1">
         {currentView === 'MARKETPLACE' && (
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+          <div className="w-full min-w-0 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
             {/* Hero Trust Banner */}
             <div className="relative rounded-3xl bg-zinc-950 dark:bg-zinc-900/90 text-white p-6 sm:p-10 overflow-hidden shadow-xl border border-zinc-800 dark:border-zinc-800/80">
               {/* Background ambient lighting */}
@@ -469,6 +485,16 @@ export default function App() {
                     <Award className="w-4 h-4 text-emerald-400" />
                     <span>How AI VeriCheck Works</span>
                   </button>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      document.getElementById('agent-stage')?.scrollIntoView({ behavior: 'smooth' })
+                    }
+                    className="text-zinc-300 hover:text-white font-semibold px-3 py-2 rounded-xl transition-colors flex items-center gap-1.5 cursor-pointer"
+                  >
+                    <span>Try AI Agent Stage</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </button>
                 </div>
               </div>
 
@@ -498,32 +524,10 @@ export default function App() {
               </div>
             </div>
 
-            {/* On-Stage CRUSE Generative UI Workspace & Live Trust & Trace */}
-            <CruseWorkspaceStage
-              items={items}
-              userWalletBalance={userWalletBalance}
-              onSelectItem={setSelectedItemForDetail}
-              onOpenCertificate={handleOpenCertificate}
-              onOpenAgentNetwork={() => setCurrentView('AGENT_NETWORK')}
-              onEscrowSettled={({ order, remainingBalance }) => {
-                if (typeof remainingBalance === 'number') {
-                  setUserWalletBalance(remainingBalance);
-                }
-                if (order) {
-                  setOrders((prev) => [order, ...prev.filter((o) => o.id !== order.id)]);
-                  setItems((prev) =>
-                    prev.map((it) =>
-                      it.id === order.productId ? { ...it, status: 'IN_ESCROW' } : it
-                    )
-                  );
-                }
-              }}
-            />
-
             {/* Filter & Category Bar */}
             <div className="space-y-4">
               {/* Category Pills */}
-              <div className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none">
+              <div className="min-w-0 max-w-full flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none">
                 {CATEGORIES.map((cat) => (
                   <button
                     key={cat}
@@ -542,7 +546,7 @@ export default function App() {
               {targetAudiences.length > 0 && (
                 <div className="space-y-2">
                   <p className="text-xs font-bold text-zinc-600 dark:text-zinc-300">Who is this for?</p>
-                  <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none">
+                  <div className="min-w-0 max-w-full flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none">
                     {['All audiences', ...targetAudiences].map((audience) => {
                       const isSelected =
                         audience === 'All audiences'
@@ -599,7 +603,7 @@ export default function App() {
                   <select
                     value={sortBy}
                     onChange={(e: any) => setSortBy(e.target.value)}
-                    className="font-bold text-zinc-800 dark:text-zinc-200 bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 rounded-lg px-2.5 py-1 focus:outline-none focus:ring-1 focus:ring-emerald-500 cursor-pointer"
+                    className="text-base sm:text-sm font-bold text-zinc-800 dark:text-zinc-200 bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 rounded-lg px-2.5 py-1 focus:outline-none focus:ring-1 focus:ring-emerald-500 cursor-pointer"
                   >
                     <option value="POPULAR">Most Popular</option>
                     <option value="NEWEST">Newest Listings</option>
@@ -612,10 +616,42 @@ export default function App() {
             </div>
 
             {/* Product Grid */}
+            {isUsingFallback && (
+              <div role="status" className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-xl border border-amber-200 dark:border-amber-900 bg-amber-50/80 dark:bg-amber-950/30 px-4 py-3 text-xs text-amber-950 dark:text-amber-100">
+                <p>
+                  Showing offline demo preview — live API is currently unreachable. Checkout, orders, and sign-in require the backend.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => void fetchItems()}
+                  className="inline-flex items-center justify-center gap-1.5 self-start sm:self-auto shrink-0 rounded-lg border border-amber-300 dark:border-amber-800 bg-white/70 dark:bg-zinc-900/70 px-3 py-1.5 font-bold hover:bg-white dark:hover:bg-zinc-900 cursor-pointer"
+                >
+                  <RefreshCw className="w-3.5 h-3.5" />
+                  Retry
+                </button>
+              </div>
+            )}
             {isLoading ? (
-              <div className="text-center py-20 space-y-3">
-                <RefreshCw className="w-8 h-8 text-emerald-600 animate-spin mx-auto" />
-                <p className="text-xs font-bold text-zinc-500 dark:text-zinc-400">Loading authenticated marketplace...</p>
+              <div
+                role="status"
+                aria-label="Loading marketplace listings"
+                className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"
+              >
+                {Array.from({ length: 8 }, (_, index) => (
+                  <div
+                    key={index}
+                    aria-hidden="true"
+                    className="overflow-hidden rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 animate-pulse"
+                  >
+                    <div className="aspect-[4/3] bg-zinc-200 dark:bg-zinc-800" />
+                    <div className="space-y-3 p-4">
+                      <div className="h-3 w-1/3 rounded bg-zinc-200 dark:bg-zinc-800" />
+                      <div className="h-4 w-4/5 rounded bg-zinc-200 dark:bg-zinc-800" />
+                      <div className="h-3 w-2/3 rounded bg-zinc-200 dark:bg-zinc-800" />
+                      <div className="mt-5 h-9 rounded-lg bg-zinc-100 dark:bg-zinc-800" />
+                    </div>
+                  </div>
+                ))}
               </div>
             ) : filteredItems.length === 0 ? (
               <div className="text-center py-16 bg-white dark:bg-zinc-900 rounded-3xl border border-zinc-200 dark:border-zinc-800 p-8 space-y-3">
@@ -637,7 +673,7 @@ export default function App() {
                 </button>
               </div>
             ) : (
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
                 {filteredItems.map((item) => (
                   <ItemCard
                     key={item.id}
@@ -649,6 +685,30 @@ export default function App() {
                 ))}
               </div>
             )}
+
+            {/* On-Stage CRUSE Generative UI Workspace & Live Trust & Trace */}
+            <section id="agent-stage" className="scroll-mt-24">
+              <CruseWorkspaceStage
+                items={items}
+                userWalletBalance={userWalletBalance}
+                onSelectItem={setSelectedItemForDetail}
+                onOpenCertificate={handleOpenCertificate}
+                onOpenAgentNetwork={() => setCurrentView('AGENT_NETWORK')}
+                onEscrowSettled={({ order, remainingBalance }) => {
+                  if (typeof remainingBalance === 'number') {
+                    setUserWalletBalance(remainingBalance);
+                  }
+                  if (order) {
+                    setOrders((prev) => [order, ...prev.filter((o) => o.id !== order.id)]);
+                    setItems((prev) =>
+                      prev.map((it) =>
+                        it.id === order.productId ? { ...it, status: 'IN_ESCROW' } : it
+                      )
+                    );
+                  }
+                }}
+              />
+            </section>
           </div>
         )}
 
@@ -668,6 +728,10 @@ export default function App() {
           <TrustSafetyView
             onStartSell={handleOpenSell}
             onExploreMarket={() => setCurrentView('MARKETPLACE')}
+            onOpenAgentNetwork={() => {
+              setCurrentView('AGENT_NETWORK');
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
           />
         )}
 
@@ -761,8 +825,39 @@ export default function App() {
         <AssistantSection />
       </div>
 
+      <button
+        type="button"
+        aria-label="Jump to Ask Thrifty assistant"
+        onClick={() => {
+          document.getElementById('assistant')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          window.setTimeout(() => {
+            const input = document.querySelector<HTMLInputElement>('#ns-input');
+            if (input) {
+              input.focus({ preventScroll: true });
+              return;
+            }
+
+            const root = document.getElementById('agent-app');
+            if (!root) return;
+            const observer = new MutationObserver(() => {
+              const mountedInput = root.querySelector<HTMLInputElement>('#ns-input');
+              if (mountedInput) {
+                observer.disconnect();
+                mountedInput.focus({ preventScroll: true });
+              }
+            });
+            observer.observe(root, { childList: true, subtree: true });
+            window.setTimeout(() => observer.disconnect(), 5000);
+          }, 450);
+        }}
+        className="fixed bottom-5 right-5 z-30 inline-flex items-center gap-2 rounded-full bg-emerald-700 px-4 py-3 text-sm font-bold text-white shadow-lg shadow-emerald-950/25 transition-colors hover:bg-emerald-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:ring-offset-2 cursor-pointer"
+      >
+        <Sparkles className="h-4 w-4" />
+        Ask Thrifty
+      </button>
+
       {/* Footer */}
-      <footer className="bg-white dark:bg-zinc-950 border-t border-zinc-200 dark:border-zinc-800 mt-16 py-8 text-xs text-zinc-500 dark:text-zinc-400 transition-colors">
+      <footer className="bg-white dark:bg-zinc-950 border-t border-zinc-200 dark:border-zinc-800 mt-16 pt-8 pb-20 sm:pb-12 text-xs text-zinc-500 dark:text-zinc-400 transition-colors">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-2">
             <div className="w-6 h-6 rounded-md bg-zinc-900 dark:bg-emerald-950 border dark:border-emerald-500/40 flex items-center justify-center text-white">
@@ -772,9 +867,15 @@ export default function App() {
             <span>— The AI-Verified Pre-Loved Marketplace</span>
           </div>
 
-          <div className="flex items-center gap-6">
-            <button onClick={() => setCurrentView('AGENT_NETWORK')} className="hover:text-zinc-900 dark:hover:text-white transition-colors cursor-pointer">
-              Agent Network
+          <div className="flex flex-wrap items-center justify-center sm:justify-end gap-3 sm:gap-6">
+            <button
+              onClick={() => {
+                setCurrentView('AGENT_NETWORK');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
+              className="hover:text-zinc-900 dark:hover:text-white transition-colors cursor-pointer"
+            >
+              Agent Network (Developer)
             </button>
             <button onClick={() => setCurrentView('TRUST_SAFETY')} className="hover:text-zinc-900 dark:hover:text-white transition-colors cursor-pointer">
               Authenticity Protocol

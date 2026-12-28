@@ -42,6 +42,22 @@ html.dark .assistant {
    --ns-bg, or bot replies lose their bubble. */
 #agent-app .ns-chat { background: var(--ns-bg); }
 
+/* Keep model setup easy to find without giving it more visual weight than chat. */
+#agent-app details.ns-settings {
+  border: 1px solid var(--ns-border);
+  border-radius: 12px;
+  background: var(--ns-panelbg);
+}
+#agent-app details.ns-settings > summary {
+  padding: 8px 12px;
+  color: var(--ns-muted);
+  font: 600 12px/1.4 system-ui, sans-serif;
+  cursor: pointer;
+}
+#agent-app details.ns-settings[open] > summary {
+  border-bottom: 1px solid var(--ns-border);
+}
+
 /* Site-wide form rules often stretch the runtime's own controls. Undo them here. */
 #agent-app input[type="checkbox"],
 #agent-app input[type="radio"] { width: auto; }
@@ -100,7 +116,7 @@ body > dialog button { margin-right: 8px; }
 @media (max-width: 760px) {
   .assistant { padding: 16px; border-radius: 18px; }
   .assistant-panels { grid-template-columns: 1fr; }
-  #agent-app.ns-composed-app [data-ns-slot="chat"] { height: 520px; max-height: 70dvh; }
+  #agent-app.ns-composed-app [data-ns-slot="chat"] { height: min(600px, 75vh); }
   /* On a phone, each detail goes under its label, so an email is not split. */
   .assistant-review dl { grid-template-columns: 1fr; gap: 0; }
   .assistant-review dd { margin-bottom: 8px; }

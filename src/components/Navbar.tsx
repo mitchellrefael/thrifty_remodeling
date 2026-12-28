@@ -11,7 +11,6 @@ import {
   Wallet,
   Sun,
   Moon,
-  Network,
   UserRound,
   X,
 } from 'lucide-react';
@@ -155,18 +154,6 @@ export const Navbar: React.FC<NavbarProps> = ({
               </button>
               <button
                 type="button"
-                onClick={() => onNavigate('AGENT_NETWORK')}
-                className={`px-3 py-2 text-sm font-semibold rounded-lg transition-colors flex items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0 ${
-                  currentView === 'AGENT_NETWORK'
-                    ? 'text-zinc-900 dark:text-white bg-zinc-100 dark:bg-zinc-800/80'
-                    : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-50 dark:hover:bg-zinc-900'
-                }`}
-              >
-                <Network className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
-                <span>Agent Network</span>
-              </button>
-              <button
-                type="button"
                 onClick={() => onNavigate('TRUST_SAFETY')}
                 className={`px-3 py-2 text-sm font-semibold rounded-lg transition-colors flex items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0 ${
                   currentView === 'TRUST_SAFETY'
@@ -189,7 +176,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 placeholder="Search Vintage Books, Designer Clothes, Toys, Shoes..."
                 value={searchQuery}
                 onChange={(e) => onSearchChange(e.target.value)}
-                className={`w-full bg-zinc-50 dark:bg-zinc-900 hover:bg-zinc-100/70 dark:hover:bg-zinc-800/60 focus:bg-white dark:focus:bg-zinc-900 text-zinc-900 dark:text-zinc-100 placeholder-zinc-400 dark:placeholder-zinc-500 text-sm pl-10 ${searchQuery ? 'pr-16' : 'pr-4'} py-2 rounded-full border border-zinc-200 dark:border-zinc-800 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition-all`}
+                className={`w-full bg-zinc-50 dark:bg-zinc-900 hover:bg-zinc-100/70 dark:hover:bg-zinc-800/60 focus:bg-white dark:focus:bg-zinc-900 text-zinc-900 dark:text-zinc-100 placeholder-zinc-400 dark:placeholder-zinc-500 text-base sm:text-sm pl-10 ${searchQuery ? 'pr-16' : 'pr-4'} py-2 rounded-full border border-zinc-200 dark:border-zinc-800 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition-all`}
               />
               {searchQuery && (
                 <button
@@ -336,8 +323,8 @@ export const Navbar: React.FC<NavbarProps> = ({
         </div>
 
         {/* Clean Secondary Row: Nav tabs and full-width search below 2xl */}
-        <div className="2xl:hidden pb-3 pt-1 space-y-2.5">
-          <div className="flex items-center gap-1.5 overflow-x-auto scrollbar-none">
+        <div className="2xl:hidden min-w-0 pb-3 pt-1 space-y-2.5">
+          <div className="min-w-0 max-w-full flex items-center gap-1.5 overflow-x-auto scrollbar-none">
             <button
               type="button"
               onClick={() => onNavigate('MARKETPLACE')}
@@ -348,18 +335,6 @@ export const Navbar: React.FC<NavbarProps> = ({
               }`}
             >
               Marketplace
-            </button>
-            <button
-              type="button"
-              onClick={() => onNavigate('AGENT_NETWORK')}
-              className={`px-3 py-1.5 text-xs font-semibold rounded-lg whitespace-nowrap shrink-0 flex items-center gap-1 cursor-pointer ${
-                currentView === 'AGENT_NETWORK'
-                  ? 'bg-zinc-900 dark:bg-zinc-800 text-emerald-300'
-                  : 'bg-zinc-100 dark:bg-zinc-900 text-zinc-600 dark:text-zinc-400'
-              }`}
-            >
-              <Network className="w-3.5 h-3.5 shrink-0" />
-              <span>Agent Network</span>
             </button>
             <button
               type="button"
@@ -381,7 +356,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               placeholder="Search Vintage Books, Designer Clothes, Toys, Shoes..."
               value={searchQuery}
               onChange={(e) => onSearchChange(e.target.value)}
-              className={`w-full bg-zinc-50 dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100 placeholder-zinc-400 dark:placeholder-zinc-500 text-sm pl-10 ${searchQuery ? 'pr-16' : 'pr-4'} py-2 rounded-xl border border-zinc-200 dark:border-zinc-800 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600`}
+              className={`w-full bg-zinc-50 dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100 placeholder-zinc-400 dark:placeholder-zinc-500 text-base sm:text-sm pl-10 ${searchQuery ? 'pr-16' : 'pr-4'} py-2 rounded-xl border border-zinc-200 dark:border-zinc-800 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600`}
             />
             {searchQuery && (
               <button
@@ -431,7 +406,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 autoComplete="off"
                 value={deleteConfirmation}
                 onChange={(event) => setDeleteConfirmation(event.target.value)}
-                className="mt-1.5 w-full rounded-lg border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-950 px-3 py-2 text-sm text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-red-500/30"
+                className="mt-1.5 w-full rounded-lg border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-950 px-3 py-2 text-base sm:text-sm text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-red-500/30"
               />
               {deleteError && (
                 <p role="alert" className="mt-2 text-xs text-red-700 dark:text-red-300">

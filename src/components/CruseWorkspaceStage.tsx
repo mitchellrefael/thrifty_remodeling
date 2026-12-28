@@ -270,7 +270,7 @@ export const CruseWorkspaceStage: React.FC<CruseWorkspaceStageProps> = ({
     <section
       id="cruse-stage"
       aria-label="Generative Agent Workspace and Live Trust Trace"
-      className="space-y-4"
+      className="min-w-0 max-w-full space-y-4"
     >
       {/* Stage Header */}
       <div className="flex flex-wrap items-center justify-between gap-3">
@@ -293,9 +293,9 @@ export const CruseWorkspaceStage: React.FC<CruseWorkspaceStageProps> = ({
       </div>
 
       {/* 12-Column On-Stage Workspace: CRUSE Surface (left) + Trust & Trace (right) */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <div className="min-w-0 max-w-full grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* Left/Primary: CRUSE Command Bar + Rendered Generative Surface */}
-        <div className="lg:col-span-7 xl:col-span-8 bg-white dark:bg-zinc-900 rounded-2xl border border-zinc-200 dark:border-zinc-800 overflow-hidden">
+        <div className="min-w-0 lg:col-span-7 xl:col-span-8 bg-white dark:bg-zinc-900 rounded-2xl border border-zinc-200 dark:border-zinc-800 overflow-hidden">
           {/* Command & Quick Intent Strip */}
           <div className="p-4 border-b border-zinc-200 dark:border-zinc-800 space-y-3 bg-zinc-50/70 dark:bg-zinc-950/50">
             <form
@@ -305,7 +305,7 @@ export const CruseWorkspaceStage: React.FC<CruseWorkspaceStageProps> = ({
               }}
               className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2"
             >
-              <div className="flex-1 flex items-center gap-2 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 rounded-xl px-3 py-2 focus-within:ring-2 focus-within:ring-emerald-500">
+              <div className="min-w-0 flex-1 flex items-center gap-2 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 rounded-xl px-3 py-2 focus-within:ring-2 focus-within:ring-emerald-500">
                 <Sparkles className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
                 <input
                   type="text"
@@ -313,16 +313,16 @@ export const CruseWorkspaceStage: React.FC<CruseWorkspaceStageProps> = ({
                   value={promptInput}
                   onChange={(e) => setPromptInput(e.target.value)}
                   placeholder="Ask to compare items, run 4-point VeriCheck, prepare escrow approval, or test an origin..."
-                  className="w-full text-xs bg-transparent text-zinc-900 dark:text-white placeholder-zinc-400 focus:outline-none"
+                  className="w-full text-base sm:text-sm bg-transparent text-zinc-900 dark:text-white placeholder-zinc-400 focus:outline-none"
                 />
               </div>
 
-              <div className="flex items-center gap-2 shrink-0">
+              <div className="min-w-0 flex flex-wrap items-center gap-2">
                 <select
                   value={routerMode}
                   onChange={(e) => setRouterMode(e.target.value as RouterMode)}
                   aria-label="Select Stage Router Mode"
-                  className="text-[11px] font-mono-code bg-white dark:bg-zinc-900 text-zinc-700 dark:text-zinc-200 border border-zinc-200 dark:border-zinc-700 rounded-xl px-2.5 py-2 focus:outline-none cursor-pointer"
+                  className="min-w-0 flex-1 text-base sm:text-sm font-mono-code bg-white dark:bg-zinc-900 text-zinc-700 dark:text-zinc-200 border border-zinc-200 dark:border-zinc-700 rounded-xl px-2.5 py-2 focus:outline-none cursor-pointer"
                 >
                   <option value="default_llm_router">Default LLM Router (Server / Demo)</option>
                   <option value="browser_static_router">Browser Static Router</option>
@@ -474,7 +474,7 @@ export const CruseWorkspaceStage: React.FC<CruseWorkspaceStageProps> = ({
                     </button>
                   </div>
 
-                  <div className="overflow-x-auto border border-zinc-200 dark:border-zinc-800 rounded-xl">
+                  <div className="min-w-0 max-w-full overflow-x-auto border border-zinc-200 dark:border-zinc-800 rounded-xl">
                     <table className="w-full min-w-[680px] text-left border-collapse text-xs">
                       <thead>
                         <tr className="bg-zinc-50 dark:bg-zinc-950 border-b border-zinc-200 dark:border-zinc-800 text-[11px] font-semibold text-zinc-500 dark:text-zinc-400">
@@ -759,7 +759,7 @@ export const CruseWorkspaceStage: React.FC<CruseWorkspaceStageProps> = ({
                       <select
                         value={escrowItemId}
                         onChange={(e) => handleEscrowItemChange(e.target.value)}
-                        className="w-full text-xs bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-700 rounded-xl px-3 py-2 text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500 cursor-pointer"
+                        className="w-full text-base sm:text-sm bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-700 rounded-xl px-3 py-2 text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500 cursor-pointer"
                       >
                         {items.map((it) => (
                           <option key={it.id} value={it.id}>
@@ -787,7 +787,7 @@ export const CruseWorkspaceStage: React.FC<CruseWorkspaceStageProps> = ({
                         min={1}
                         value={escrowAmountInput}
                         onChange={(e) => setEscrowAmountInput(Number(e.target.value))}
-                        className="w-full text-xs font-mono-code tabular-nums bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-700 rounded-xl px-3 py-2 text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                        className="w-full text-base sm:text-sm font-mono-code tabular-nums bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-700 rounded-xl px-3 py-2 text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500"
                       />
                     </div>
 
@@ -800,7 +800,7 @@ export const CruseWorkspaceStage: React.FC<CruseWorkspaceStageProps> = ({
                         min={1}
                         value={escrowMaxBudgetInput}
                         onChange={(e) => setEscrowMaxBudgetInput(Number(e.target.value))}
-                        className="w-full text-xs font-mono-code tabular-nums bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-700 rounded-xl px-3 py-2 text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                        className="w-full text-base sm:text-sm font-mono-code tabular-nums bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-700 rounded-xl px-3 py-2 text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500"
                       />
                     </div>
                   </div>
@@ -814,7 +814,7 @@ export const CruseWorkspaceStage: React.FC<CruseWorkspaceStageProps> = ({
                       maxLength={240}
                       value={escrowReasonInput}
                       onChange={(e) => setEscrowReasonInput(e.target.value)}
-                      className="w-full text-xs bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-700 rounded-xl px-3 py-2 text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                      className="w-full text-base sm:text-sm bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-700 rounded-xl px-3 py-2 text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500"
                     />
                   </div>
 
@@ -934,7 +934,7 @@ export const CruseWorkspaceStage: React.FC<CruseWorkspaceStageProps> = ({
         </div>
 
         {/* Right Panel: Live Trust & Trace */}
-        <div className="lg:col-span-5 xl:col-span-4">
+        <div className="min-w-0 lg:col-span-5 xl:col-span-4">
           <TrustTracePanel
             onTestPeerConsent={handleTestPeerConsentGate}
             onTestDeniedOrigin={() =>
