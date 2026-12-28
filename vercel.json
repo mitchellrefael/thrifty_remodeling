@@ -1,32 +1,24 @@
 {
+  "installCommand": "npm install --include=dev",
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "rewrites": [
-    {
-      "source": "/api/(.*)",
-      "destination": "/api/index"
-    }
+    { "source": "/api/(.*)", "destination": "/api/index" },
+    { "source": "/links.json", "destination": "/api/index" },
+    { "source": "/.well-known/links.json", "destination": "/api/index" },
+    { "source": "/agent-network.json", "destination": "/api/index" },
+    { "source": "/agent-network.hocon", "destination": "/api/index" },
+    { "source": "/agent-network.conf", "destination": "/api/index" },
+    { "source": "/(.*)", "destination": "/index.html" }
   ],
   "headers": [
     {
-      "source": "/(agent-manifest\\.json|\\.well-known/.*|thrifty\\.network\\.json|thrifty\\.hocon|agent-mcp\\.json|bridge/.*|runtime/.*|site-actions\\.js|site\\.js|assistant\\.css|links\\.json|agent-network\\.(json|hocon|conf))",
+      "source": "/(agent-manifest\\.json|\\.well-known/thrifty\\.json|\\.well-known/thrifty-agent\\.json|thrifty\\.network\\.json|thrifty\\.hocon|agent-mcp\\.json|bridge/.*|runtime/.*|site-actions\\.js|site\\.js|assistant\\.css)",
       "headers": [
-        {
-          "key": "Access-Control-Allow-Origin",
-          "value": "*"
-        },
-        {
-          "key": "Access-Control-Allow-Methods",
-          "value": "GET, POST, OPTIONS"
-        },
-        {
-          "key": "Access-Control-Allow-Headers",
-          "value": "Content-Type, Authorization, X-Requested-With, X-Idempotency-Key, X-User-Approved, X-Simulate-Timeout"
-        },
-        {
-          "key": "Access-Control-Expose-Headers",
-          "value": "Content-Type"
-        }
+        { "key": "Access-Control-Allow-Origin", "value": "*" },
+        { "key": "Access-Control-Allow-Methods", "value": "GET, POST, OPTIONS" },
+        { "key": "Access-Control-Allow-Headers", "value": "Content-Type, Authorization, X-Requested-With, X-Idempotency-Key, X-User-Approved, X-Simulate-Timeout" },
+        { "key": "Access-Control-Expose-Headers", "value": "Content-Type" }
       ]
     }
   ]
