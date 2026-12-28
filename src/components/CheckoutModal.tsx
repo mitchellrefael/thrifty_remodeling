@@ -92,7 +92,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-zinc-950/70 backdrop-blur-sm animate-in fade-in duration-200">
       <div 
-        className="bg-white dark:bg-zinc-900 rounded-2xl max-w-2xl w-full max-h-[94vh] overflow-y-auto shadow-2xl border border-zinc-200 dark:border-zinc-800 relative text-zinc-900 dark:text-zinc-100 transition-colors"
+        className="bg-white dark:bg-zinc-900 rounded-2xl max-w-2xl w-full max-h-[94dvh] overflow-y-auto shadow-2xl border border-zinc-200 dark:border-zinc-800 relative text-zinc-900 dark:text-zinc-100 transition-colors"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
@@ -233,7 +233,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
             <label className="block text-xs font-bold text-zinc-800 dark:text-zinc-200 uppercase tracking-wider">
               3. Payment Method (Held in Neutral Escrow)
             </label>
-            <div className="grid grid-cols-3 gap-2">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
               <button
                 type="button"
                 onClick={() => setPaymentMethod('CARD')}
@@ -256,8 +256,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                     : 'border-zinc-200 dark:border-zinc-700 hover:border-zinc-300 dark:hover:border-zinc-600 text-zinc-700 dark:text-zinc-300 bg-white dark:bg-zinc-850'
                 }`}
               >
-                <span className="font-extrabold text-sm"> Pay</span>
-                <span>Digital Wallet</span>
+                <span>Apple Pay</span>
               </button>
 
               <button

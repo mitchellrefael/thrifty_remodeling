@@ -73,7 +73,7 @@ export const PeerConsentModal: React.FC = () => {
         </div>
 
         {/* Body */}
-        <div className="p-5 space-y-4 max-h-[75vh] overflow-y-auto">
+        <div className="p-5 space-y-4 max-h-[75dvh] overflow-y-auto">
           {/* Origin & Target Summary */}
           <div className="rounded-xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 p-3.5 space-y-2 text-xs">
             <div className="flex items-center justify-between gap-2">

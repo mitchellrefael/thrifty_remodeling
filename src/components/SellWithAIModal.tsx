@@ -320,7 +320,7 @@ export const SellWithAIModal: React.FC<SellWithAIModalProps> = ({
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-zinc-950/70 backdrop-blur-sm animate-in fade-in duration-200">
       <div 
-        className="bg-white dark:bg-zinc-900 rounded-2xl max-w-4xl w-full max-h-[92vh] overflow-y-auto shadow-2xl border border-zinc-200 dark:border-zinc-800 relative text-zinc-900 dark:text-zinc-100 transition-colors"
+        className="bg-white dark:bg-zinc-900 rounded-2xl max-w-4xl w-full max-h-[92dvh] overflow-y-auto shadow-2xl border border-zinc-200 dark:border-zinc-800 relative text-zinc-900 dark:text-zinc-100 transition-colors"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}

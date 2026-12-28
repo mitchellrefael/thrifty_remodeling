@@ -216,7 +216,7 @@ export const ItemDetailModal: React.FC<ItemDetailModalProps> = ({
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-zinc-950/70 backdrop-blur-sm">
       <div
-        className="bg-white dark:bg-zinc-900 rounded-2xl max-w-6xl w-full max-h-[92vh] overflow-y-auto shadow-2xl border border-zinc-200 dark:border-zinc-800 relative text-zinc-900 dark:text-zinc-100 transition-colors"
+        className="bg-white dark:bg-zinc-900 rounded-2xl max-w-6xl w-full max-h-[92dvh] overflow-y-auto shadow-2xl border border-zinc-200 dark:border-zinc-800 relative text-zinc-900 dark:text-zinc-100 transition-colors"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Sticky Close Button */}
@@ -231,7 +231,7 @@ export const ItemDetailModal: React.FC<ItemDetailModalProps> = ({
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-0">
           {/* Left Column: Image Gallery, AI Forensics & Second-Origin Specialist Authenticator */}
-          <div className="lg:col-span-6 p-6 bg-zinc-50/70 dark:bg-zinc-950/60 border-b lg:border-b-0 lg:border-r border-zinc-200 dark:border-zinc-800 space-y-4">
+          <div className="lg:col-span-6 p-4 sm:p-6 bg-zinc-50/70 dark:bg-zinc-950/60 border-b lg:border-b-0 lg:border-r border-zinc-200 dark:border-zinc-800 space-y-4">
             <div className="relative aspect-4/3 rounded-2xl overflow-hidden bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-sm flex items-center justify-center">
               <img
                 src={sanitizeImageSrc(item.images[activeImageIdx] || item.images[0])}
@@ -511,7 +511,7 @@ export const ItemDetailModal: React.FC<ItemDetailModalProps> = ({
                 </p>
 
                 {/* User Negotiation Rules */}
-                <div className="grid grid-cols-3 gap-2 text-xs">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
                   <div>
                     <label className="block text-[10px] font-bold text-zinc-500 dark:text-zinc-400 mb-1">
                       Max Budget ($)

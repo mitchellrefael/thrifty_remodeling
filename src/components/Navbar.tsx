@@ -113,7 +113,7 @@ export const Navbar: React.FC<NavbarProps> = ({
       </div>
 
       {/* Main Navbar */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-7xl mx-auto px-2.5 sm:px-4 lg:px-8">
         <div className="flex items-center justify-between h-16 gap-3 flex-nowrap">
           {/* Logo + Desktop Nav (nav shows at lg+ so nothing ever collides) */}
           <div className="flex items-center gap-4 xl:gap-6 shrink-0">
@@ -131,7 +131,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   <span className="text-xl sm:text-2xl font-extrabold tracking-tight text-zinc-900 dark:text-white leading-none">
                     thrifty
                   </span>
-                  <span className="text-[10px] uppercase font-bold tracking-wider px-1.5 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 whitespace-nowrap shrink-0">
+                  <span className="hidden sm:inline-flex text-[10px] uppercase font-bold tracking-wider px-1.5 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 whitespace-nowrap shrink-0">
                     AI Verified
                   </span>
                 </div>
@@ -204,7 +204,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           </div>
 
           {/* Right Actions */}
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             <button
               type="button"
               onClick={onToggleDarkMode}
@@ -254,7 +254,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   <UserRound className="w-4 h-4 shrink-0" />
                   <span className="hidden sm:inline max-w-24 truncate text-xs font-semibold">{user.name}</span>
                   <span
-                    className={`text-[9px] uppercase font-bold px-1.5 py-0.5 rounded-full ${
+                    className={`hidden sm:inline-flex text-[9px] uppercase font-bold px-1.5 py-0.5 rounded-full ${
                       user.status === 'BANNED'
                         ? 'bg-red-100 dark:bg-red-950 text-red-800 dark:text-red-300'
                         : user.status === 'FLAGGED'

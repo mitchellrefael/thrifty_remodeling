@@ -400,7 +400,7 @@ export default function App() {
   });
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#faf9f6] dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 antialiased selection:bg-emerald-200 dark:selection:bg-emerald-900 transition-colors duration-200">
+    <div className="min-h-dvh flex flex-col bg-[#faf9f6] dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 antialiased selection:bg-emerald-200 dark:selection:bg-emerald-900 transition-colors duration-200">
       {/* Navigation */}
       <Navbar
         currentView={currentView}
